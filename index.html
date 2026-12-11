@@ -63,7 +63,7 @@
       left: 0;
       right: 0;
       height: 5px;
-      background: linear-gradient(90deg, #D5C8B8, #8C735B, #D5C8B8);
+      background: linear-gradient(90deg, #C5B498, #8C735B, #C5B498);
     }
 
     .brand-tag {
@@ -326,7 +326,7 @@
 
     .prompt-box {
       width: 100%;
-      min-height: 240px;
+      min-height: 200px;
       padding: 16px;
       background: #F4F0E8;
       border: 1px solid var(--border);
@@ -337,6 +337,10 @@
       color: var(--ink-main);
       resize: vertical;
       margin-bottom: 14px;
+    }
+
+    .prompt-box.short {
+      min-height: 150px;
     }
 
     .btn-copy {
@@ -375,6 +379,16 @@
       display: block;
       margin-bottom: 4px;
     }
+
+    .output-sub {
+      font-size: 13px;
+      color: var(--ink-sub);
+      margin-bottom: 8px;
+    }
+
+    .output-sub strong {
+      color: var(--ink-main);
+    }
   </style>
 </head>
 <body>
@@ -382,14 +396,14 @@
     <!-- Header -->
     <header class="header">
       <span class="brand-tag">My Littles — Prompt Generator</span>
-      <h1>専用プロンプト自動作成フォーム</h1>
-      <p>質問に答えてボタンを押すだけで、<br>あなたのご家庭専用のAI指示文が完成します。</p>
+      <h1>My Littles 専用プロンプト作成フォーム</h1>
+      <p>質問に答えていくだけで、あなた専用の指示文が完成します。<br>あとはコピーして Muse に貼るだけです。</p>
       <div class="privacy-badge">
-        🔒 入力内容は端末内のみで処理され、外部に保存されません
+        🔒 入力した情報はあなたのブラウザ内でのみ使われ、どこにも送信されません
       </div>
     </header>
 
-    <!-- Step 1: お子様の人数 -->
+    <!-- Step 1: 子どもの人数 -->
     <section class="card">
       <span class="step-label">STEP 01</span>
       <h2 class="card-title">お子さまの人数を選んでください</h2>
@@ -414,7 +428,7 @@
       </div>
     </section>
 
-    <!-- Step 2: お子様の情報 -->
+    <!-- Step 2: 子どもごとの情報 -->
     <section class="card">
       <span class="step-label">STEP 02</span>
       <h2 class="card-title">お子さまごとの情報</h2>
@@ -422,36 +436,36 @@
       <div id="childrenContainer"></div>
     </section>
 
-    <!-- Step 3: 使いたい機能 -->
+    <!-- Step 3: 入れたい管理項目（My Littles の機能） -->
     <section class="card">
       <span class="step-label">STEP 03</span>
       <h2 class="card-title">画面に入れたい管理項目</h2>
-      <p class="card-desc">「思考の外部化」をしたい項目にチェックを入れてください。</p>
+      <p class="card-desc">My Littles に入れる機能にチェックを入れてください。外した機能は作られません。</p>
       <div class="check-list">
         <label class="check-item">
-          <input type="checkbox" name="features" value="サイズ・持ち物管理（服・靴・おむつ・ストック残量）" checked>
-          <span><strong>サイズ・ストック管理</strong>（服・靴のサイズ、おむつや消耗品の残量）</span>
+          <input type="checkbox" name="features" value="books" checked>
+          <span><strong>絵本・図書館の記録（BOOKS）</strong>：レベル別の読書記録と図書館の返却期限</span>
         </label>
         <label class="check-item">
-          <input type="checkbox" name="features" value="園・学校の持ち物＆提出物チェックリスト" checked>
-          <span><strong>園・学校の持ち物チェック</strong>（毎日の準備や提出期限のリマインド）</span>
+          <input type="checkbox" name="features" value="play" checked>
+          <span><strong>あそびストック（PLAY）</strong>：やりたい遊びと遊んだ記録</span>
         </label>
         <label class="check-item">
-          <input type="checkbox" name="features" value="予防接種・健診・通院メモ（かかりつけ医・お薬手帳メモ）" checked>
-          <span><strong>医療・予防接種・健診メモ</strong>（次の接種時期や処方薬の記録）</span>
+          <input type="checkbox" name="features" value="hospital" checked>
+          <span><strong>通院・予防接種メモ（HOSPITAL）</strong>：最終通院カードと通院記録</span>
         </label>
         <label class="check-item">
-          <input type="checkbox" name="features" value="季節の行事・サイズアウト買い替えリスト" checked>
-          <span><strong>季節の買い替え・イベント準備</strong>（衣替えや誕生日・行事のToDo）</span>
+          <input type="checkbox" name="features" value="events" checked>
+          <span><strong>行事・イベント準備（EVENTS）</strong>：カレンダーと注目イベントの自動取得</span>
         </label>
         <label class="check-item">
-          <input type="checkbox" name="features" value="成長のひとこと日記・好きなものメモ">
-          <span><strong>成長・好きなものメモ</strong>（最近のブームや食べられる食材の記録）</span>
+          <input type="checkbox" name="features" value="words" checked>
+          <span><strong>言葉・育児メモ（WORDS／TIPS）</strong>：子どもの言葉とSNSで見た育児メモ</span>
         </label>
       </div>
     </section>
 
-    <!-- Step 4: デザインと地域情報 -->
+    <!-- Step 4: デザインの雰囲気・その他 -->
     <section class="card">
       <span class="step-label">STEP 04</span>
       <h2 class="card-title">デザインの雰囲気・その他</h2>
@@ -459,199 +473,406 @@
         <label class="field-label">画面のカラーテイスト</label>
         <div class="pill-grid">
           <label class="pill-option">
-            <input type="radio" name="theme" value="温かみのあるアンティークアイボリー＆グレージュ基調（落ち着いた雑誌風）" checked>
+            <input type="radio" name="theme" value="アイボリー＆グレージュ（標準・雑誌風）" checked>
             <span class="pill-box">アイボリー＆グレージュ<br><small>（標準・雑誌風）</small></span>
           </label>
           <label class="pill-option">
-            <input type="radio" name="theme" value="やわらかいセージグリーン＆生成りホワイト基調（ナチュラル北欧風）">
+            <input type="radio" name="theme" value="セージグリーン（ナチュラル）">
             <span class="pill-box">セージグリーン<br><small>（ナチュラル）</small></span>
           </label>
           <label class="pill-option">
-            <input type="radio" name="theme" value="くすみピンク＆ウォームベージュ基調（大人かわいい上品スタイル）">
+            <input type="radio" name="theme" value="くすみピンク（大人かわいい）">
             <span class="pill-box">くすみピンク<br><small>（大人かわいい）</small></span>
           </label>
         </div>
       </div>
 
       <div class="field-group">
+        <label class="field-label" for="spaceName">スペースの名前<span class="optional-tag">任意・空欄なら「My Littles」</span></label>
+        <input type="text" id="spaceName" placeholder="My Littles">
+      </div>
+
+      <div class="field-group">
         <label class="field-label" for="municipality">お住まいの自治体名<span class="optional-tag">任意・健診や予防接種スケジュールの目安用</span></label>
-        <input type="text" id="municipality" placeholder="例：〇〇市 / 未入力でもOK">
+        <input type="text" id="municipality" placeholder="例：福岡市 / 東京都○○区">
       </div>
 
       <div class="field-group">
         <label class="field-label" for="extraNotes">追加したいこだわり・メモ<span class="optional-tag">任意</span></label>
-        <textarea id="extraNotes" rows="2" placeholder="例：文字を大きめに見やすくしてほしい、兄弟で色分けしてほしい など"></textarea>
+        <textarea id="extraNotes" rows="2" placeholder="例：上の子は年少・ピアノを習っている / 下の子は離乳食中期"></textarea>
       </div>
     </section>
 
     <!-- Generate Action -->
     <button type="button" class="btn-primary" onclick="generatePrompt()">
-      ✨ 専用プロンプトを作成する
+      ✨ My Littles専用プロンプトを作成する
     </button>
 
     <!-- Output Section -->
     <section id="outputSection" class="card output-section">
       <span class="step-label">COMPLETE</span>
       <h2 class="card-title">あなた専用の指示文が完成しました</h2>
-      <p class="card-desc">下のボタンでコピーして、そのままAIに貼り付けて送信してください。</p>
-      <textarea id="promptOutput" class="prompt-box" readonly></textarea>
-      <button type="button" id="copyBtn" class="btn-copy" onclick="copyPrompt()">
-        📋 指示文をワンタップでコピーする
+      <p class="card-desc">Step 0 と本編の2つに分かれています。まず Step 0 を Muse に貼って送信し、返事が来たら本編を貼ってください。</p>
+
+      <p class="output-sub"><strong>Step 0：プライバシー保護・初期設定</strong>（最初にこれだけを貼る）</p>
+      <textarea id="promptStep0" class="prompt-box short" readonly></textarea>
+      <button type="button" id="copyStep0Btn" class="btn-copy" onclick="copyPrompt('promptStep0', 'copyStep0Btn')">
+        📋 Step 0をコピーする
+      </button>
+
+      <div style="height: 20px;"></div>
+
+      <p class="output-sub"><strong>本編：My Littles を作る指示文</strong>（Step 0 のあとに貼る）</p>
+      <textarea id="promptMain" class="prompt-box" readonly></textarea>
+      <button type="button" id="copyMainBtn" class="btn-copy" onclick="copyPrompt('promptMain', 'copyMainBtn')">
+        📋 本編をコピーする
       </button>
 
       <div class="next-guide">
-        <strong>💡 AIに貼り付けるときのポイント</strong>
-        Claude（Artifacts）や Gemini（Canvas）など、画面をプレビューできるAIにそのまま貼り付けて送信してください。数十秒であなた専用の「My Littles」が立ち上がります！
+        <strong>💡 Museに貼り付けるときのポイント</strong>
+        まず Step 0 を Muse に貼って送信してください。Muse の返事が来たら、次に本編を貼って送信してください。数分であなた専用の「My Littles」が立ち上がります！
       </div>
     </section>
   </div>
 
-  <script>
-    function renderChildren() {
-      const count = parseInt(document.querySelector('input[name="childCount"]:checked').value, 10);
-      const container = document.getElementById('childrenContainer');
-      const existingValues = [];
+<script>
+function renderChildren() {
+const count = parseInt(document.querySelector('input[name="childCount"]:checked').value, 10);
+const container = document.getElementById('childrenContainer');
+const existingValues = [];
+for (let i = 1; i <= 4; i++) {
+const nameEl = document.getElementById(`childName_${i}`);
+const ageEl = document.getElementById(`childAge_${i}`);
+const memoEl = document.getElementById(`childMemo_${i}`);
+if (nameEl) {
+existingValues[i] = {
+name: nameEl.value,
+age: ageEl? ageEl.value: '',
+memo: memoEl? memoEl.value: ''
+};
+}
+}
+container.innerHTML = '';
+for (let i = 1; i <= count; i++) {
+const saved = existingValues[i] || { name: '', age: '', memo: ''};
+const block = document.createElement('div');
+block.className = 'child-block';
+block.innerHTML = `
+<div class="child-block-header">👶 ${i}人目のお子さま</div>
+<div class="row-2" style="margin-bottom: 10px;">
+<div>
+<label class="field-label" for="childName_${i}">ニックネーム</label>
+<input type="text" id="childName_${i}" placeholder="例：キキ" value="${escapeHtml(saved.name)}">
+</div>
+<div>
+<label class="field-label" for="childAge_${i}">年齢</label>
+<input type="text" id="childAge_${i}" placeholder="例：4歳 / 0歳6ヶ月" value="${escapeHtml(saved.age)}">
+</div>
+</div>
+<div>
+<label class="field-label" for="childMemo_${i}">メモ<span class="optional-tag">任意</span></label>
+<input type="text" id="childMemo_${i}" placeholder="例：年少・ピアノ / 離乳食中期" value="${escapeHtml(saved.memo)}">
+</div>
+`;
+container.appendChild(block);
+}
+}
 
-      // Keep existing inputs if user changes count
-      for (let i = 1; i <= 4; i++) {
-        const nameEl = document.getElementById(`childName_${i}`);
-        const ageEl = document.getElementById(`childAge_${i}`);
-        const memoEl = document.getElementById(`childMemo_${i}`);
-        if (nameEl) {
-          existingValues[i] = {
-            name: nameEl.value,
-            age: ageEl ? ageEl.value : '',
-            memo: memoEl ? memoEl.value : ''
-          };
-        }
-      }
+function escapeHtml(str) {
+if (!str) return '';
+return str
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;");
+}
 
-      container.innerHTML = '';
-      for (let i = 1; i <= count; i++) {
-        const saved = existingValues[i] || { name: '', age: '', memo: '' };
-        const block = document.createElement('div');
-        block.className = 'child-block';
-        block.innerHTML = `
-          <div class="child-block-header">🌱 ${i}人目のお子さま</div>
-          <div class="row-2" style="margin-bottom: 10px;">
-            <div>
-              <label class="field-label" for="childName_${i}">呼び名・ニックネーム</label>
-              <input type="text" id="childName_${i}" placeholder="例：あおくん / 長女" value="${escapeHtml(saved.name)}">
-            </div>
-            <div>
-              <label class="field-label" for="childAge_${i}">現在の年齢・月齢</label>
-              <input type="text" id="childAge_${i}" placeholder="例：4歳（年中） / 0歳8ヶ月" value="${escapeHtml(saved.age)}">
-            </div>
-          </div>
-          <div>
-            <label class="field-label" for="childMemo_${i}">現在の服・靴サイズや特徴<span class="optional-tag">任意</span></label>
-            <input type="text" id="childMemo_${i}" placeholder="例：服110cm・靴17cm / おむつLサイズ" value="${escapeHtml(saved.memo)}">
-          </div>
-        `;
-        container.appendChild(block);
-      }
-    }
+function getChildren() {
+const count = parseInt(document.querySelector('input[name="childCount"]:checked').value, 10);
+const kids = [];
+const letters = ['A', 'B', 'C', 'D'];
+for (let i = 1; i <= count; i++) {
+const name = document.getElementById(`childName_${i}`).value.trim() || `子ども${letters[i - 1]}`;
+const age = document.getElementById(`childAge_${i}`).value.trim() || '[年齢]';
+const memo = document.getElementById(`childMemo_${i}`).value.trim();
+kids.push({ name, age, memo, letter: letters[i - 1]});
+}
+return kids;
+}
 
-    function escapeHtml(str) {
-      if (!str) return '';
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+function generatePrompt() {
+const kids = getChildren();
+const theme = document.querySelector('input[name="theme"]:checked').value;
+const municipality = document.getElementById('municipality').value.trim();
+const extraNotes = document.getElementById('extraNotes').value.trim();
+const spaceName = document.getElementById('spaceName').value.trim() || 'My Littles';
 
-    function generatePrompt() {
-      const count = parseInt(document.querySelector('input[name="childCount"]:checked').value, 10);
-      const theme = document.querySelector('input[name="theme"]:checked').value;
-      const municipality = document.getElementById('municipality').value.trim();
-      const extraNotes = document.getElementById('extraNotes').value.trim();
+const features = Array.from(document.querySelectorAll('input[name="features"]:checked'))
+.map(el => el.value);
+const hasBooks = features.includes('books');
+const hasPlay = features.includes('play');
+const hasHospital = features.includes('hospital');
+const hasEvents = features.includes('events');
+const hasWords = features.includes('words');
 
-      const checkedFeatures = Array.from(document.querySelectorAll('input[name="features"]:checked'))
-        .map(el => `・${el.value}`);
+const accent = theme.indexOf('セージ')!== -1? 'セージグリーン系'
+: theme.indexOf('くすみピンク')!== -1? 'くすみピンク系': 'グレージュ系';
+const region = municipality || '[お住まいの地域]';
+const libraryName = municipality? municipality + 'の図書館': '[地域の図書館名]';
 
-      let childrenLines = [];
-      for (let i = 1; i <= count; i++) {
-        const name = document.getElementById(`childName_${i}`).value.trim() || `${i}人目のお子さま`;
-        const age = document.getElementById(`childAge_${i}`).value.trim() || '年齢未指定';
-        const memo = document.getElementById(`childMemo_${i}`).value.trim();
-        let line = `・${name}（${age}）`;
-        if (memo) {
-          line += `：初期メモ［${memo}］`;
-        }
-        childrenLines.push(line);
-      }
+// タブ構成（HOME / LITTLES は常に作る）
+const tabs = ['HOME', 'LITTLES'];
+if (hasEvents) tabs.push('EVENTS');
+if (hasBooks) tabs.push('BOOKS');
+if (hasPlay) tabs.push('PLAY');
+const tabList = tabs.join(' / ');
 
-      const featureText = checkedFeatures.length > 0
-        ? checkedFeatures.join('\n')
-        : '・サイズ・持ち物管理\n・園・学校の持ち物チェック\n・医療・予防接種メモ';
+// 目的：子ども一覧
+const purposeLines = kids.map(k => {
+let line = `${k.name}（${k.age}）`;
+if (k.memo) line += `（${k.memo}）`;
+return line;
+}).join('と');
 
-      const regionLine = municipality
-        ? `\n■ 参考自治体：${municipality}（※一般的なスケジュール目安の参考に反映してください）`
-        : '';
+// HOME の条件付き行
+let homeExtra = '';
+if (!hasHospital) homeExtra += '\n- HOSPITALカードは作らないこと';
+if (!hasWords) homeExtra += '\n- WORDS・TIPSのクイック登録バーは作らないこと';
 
-      const extraLine = extraNotes
-        ? `\n■ 追加のこだわり要望：\n${extraNotes}`
-        : '';
+// チェックを外したタブ
+const offTabs = [];
+if (!hasEvents) offTabs.push('EVENTS');
+if (!hasBooks) offTabs.push('BOOKS');
+if (!hasPlay) offTabs.push('PLAY');
+const offNote = offTabs.length > 0
+? `\n- 今回は ${offTabs.join('・')}タブは作らないこと`
+: '';
 
-      const promptText = `あなたは優秀なUI/UXデザイナー兼フロントエンドエンジニアです。
-忙しい母親が「頭の中の細々とした育児タスクや管理情報（思考の外部化）」をすべて預けられ、スマホから片手で直感的に確認・更新できる専用のWebアプリ『My Littles』を、単一のHTMLファイル（CSS・JavaScript込み）として作成してください。
+// LITTLES セクション（人数で切り替え）
+const childA = kids[0];
+const childB = kids[1];
+let littlesSection = '';
+if (kids.length === 1) {
+littlesSection = `（子どもごとの専用ページ）
+- 子どもは1人です。LITTLESタブに切り替えタブは作らず、${childA.name}のページだけにしてください
+- 波型カットの写真ヘッダー（変更可能）。白い明朝体で子どもの名前＋年齢だけを表示（日付は入れない）
+- 写真変更ボタンはカメラアイコンのみの丸ボタン（文字なし）を右下に置く
 
-【1. 対象となるお子さま（${count}人分）】
-${childrenLines.join('\n')}
-※上部タブまたはカード切り替えで、お子さまごとの管理画面にスムーズに移動できるようにしてください。
+■ ${childA.name}のページ
+- 「TODAY & TOMORROW」カード：今日・明日の予定だけを表示する
+（園だより等の予定と、以下の定期ルーティンを自動で合成して表示する）
+- 2カラムのカード：
+- 左「TODAY'S BOOKS」：今日読んだ絵本だけを表示。タイトル入力または表紙写真から追加できる。
+複数冊まとめて1枚の写真から追加できること。過去の記録はBOOKSタブの「履歴」で見る
+- 右「WORKS」：子どもの作品・お手紙の写真を1枚ずつ額縁風フレームで表示。タップで切り替え・一覧表示
+- 「${childA.name}'S TODO」カード：毎朝リセットされる毎日のTODO。
+初期項目：[毎日のTODO項目1]／[毎日のTODO項目2]／[毎日のTODO項目3]／[毎日のTODO項目4]（記入例：絵日記／絵本読み／習い事の練習／体操）。追加・削除ができる
+- 「PLAY」カード：${childA.age}向けの室内遊びアイデアをストックから1日2つ表示。
+スロットごとの更新ボタン付き。雨の日は体を動かす室内遊びを優先する（天気連動）`;
+} else {
+const extraKidsNote = kids.length > 2
+? `\n- 子どもの人数は${kids.length}人です。LITTLESタブの切り替えタブと各ページを${kids.length}人分に合わせてください。年齢の小さい子どものページは乳児向けの構成にしてください`
+: '';
+littlesSection = `（子どもごとの専用ページ）
+- 波型カットの写真ヘッダー（子どもごとに変更可能）。白い明朝体で子どもの名前＋年齢だけを表示（日付は入れない）
+- ヘッダー直下に ${kids.map(k => k.name).join('／')} の切り替えタブ${extraKidsNote}
+- 写真変更ボタンはカメラアイコンのみの丸ボタン（文字なし）を右下に置く
 
-【2. 実装する管理機能】
-${featureText}
-※最初からダミーではなく、上記のお子さまの年齢や初期メモに合わせた実用的なサンプル項目をいくつかプリセットした状態で作成してください。
-※チェックボックスのON/OFF、項目の追加・編集・削除ができるようにしてください。
+■ ${childA.name}のページ（年長児向けの例）
+- 「TODAY & TOMORROW」カード：今日・明日の予定だけを表示する
+（園だより等の予定と、以下の定期ルーティンを自動で合成して表示する）
+- 2カラムのカード：
+- 左「TODAY'S BOOKS」：今日読んだ絵本だけを表示。タイトル入力または表紙写真から追加できる。
+複数冊まとめて1枚の写真から追加できること。過去の記録はBOOKSタブの「履歴」で見る
+- 右「WORKS」：子どもの作品・お手紙の写真を1枚ずつ額縁風フレームで表示。タップで切り替え・一覧表示
+- 「${childA.name}'S TODO」カード：毎朝リセットされる毎日のTODO。
+初期項目：[毎日のTODO項目1]／[毎日のTODO項目2]／[毎日のTODO項目3]／[毎日のTODO項目4]（記入例：絵日記／絵本読み／習い事の練習／体操）。追加・削除ができる
+- 「PLAY」カード：${childA.age}向けの室内遊びアイデアをストックから1日2つ表示。
+スロットごとの更新ボタン付き。雨の日は体を動かす室内遊びを優先する（天気連動）
 
-【3. データ保存とセキュリティ仕様（必須）】
-・入力や変更したデータはすべてブラウザの localStorage に自動保存し、ページを再読み込みしても消えないようにしてください。
-・外部サーバーへのデータ送信は一切行わず、端末内のみで完結させてください。
-・バックアップ用の「JSON書き出し／読み込み」ボタンも目立たない位置に用意してください。
+■ ${childB.name}のページ（乳児向けの例）
+- 「TODAY & TOMORROW」カード：${childB.name}・家族の今日・明日の予定
+- 「CARE LOG」カード：ねた／おきた／離乳食のワンタップ記録（現在時刻で記録）。
+離乳食は完食・半分・少し＋メモが付けられる。前日／今日／翌日の切り替えと睡眠時間の自動計算付き
+- 2カラムのカード：
+- 左「TRIED FOODS」：離乳食チェックリストの未経験食材を4つ表示。
+チェックすると済リストに移動し、自動で補充される
+- 右「DAILY RHYTHM」：[例：午前中まで]の1日の流れを表示。編集ボタン付き
+- 「PLAY」カード：${childB.age}向けの室内・手遊び・触れ合い遊びアイデアを1日2つ表示。スロットごとの更新ボタン付き`;
+}
 
-【4. デザイン・操作性のルール】
-・デザインテイスト：${theme}
-・雑誌の1ページのように余白を活かした上品で目に優しいタイポグラフィにしてください。
-・スマートフォンでの片手操作を最優先し、ボタンやチェック欄はタップしやすい十分なサイズを確保してください。${regionLine}${extraLine}
+// EVENTS / BOOKS / PLAY セクション（チェックしたものだけ）
+const eventsSection = hasEvents? `
 
-それでは、完成したHTMLコード一式を出力してください。`;
+- 2つの表示切替：「一覧＆お天気」（日付順のイベントカード＋週間天気）と「カレンダー」（月表示、予定のある日にドット、タップで当日の予定表示）
+- 「テキストから自動入力」：貼り付けたテキストから日付・タイトル・場所を抽出して登録フォームに入れる
+- 「${region}の注目イベントを自動取得」ボタン：Web検索で ${region} の子ども向けイベント・博物館／科学館の展示を今後1〜2か月分探し、
+候補カードを表示する。候補はユーザーが「＋ 予定に追加」をタップしたものだけ登録する
+- イベント登録フォーム：日付・タイトル・対象（${kids.map(k => k.name).join('／')}／ふたり／家族）・場所・準備チェックリスト
+`: '';
 
-      const outputEl = document.getElementById('promptOutput');
-      outputEl.value = promptText;
+const booksSection = hasBooks? `
 
-      const sectionEl = document.getElementById('outputSection');
-      sectionEl.classList.add('visible');
+- 上部：HOMEと同じアーチ型ヘッダー。白い明朝体で「BOOKS」＋日本語サブタイトル
+- 図書館の返却期限サマリー（${libraryName}の返却期限＋入力・変更ボタン）と図書館サイトへのリンク
+- 読書記録はレベル別に管理する（[読書レベル制度：例 5A〜A]。自分の仕組みに合わせて変更可）。
+子どもごとの読んだボタンで読んだ日を記録する。検索・絞り込み、テキスト貼り付けによる一括追加（既存タイトルは自動スキップ）、
+「重複を整理する」ボタン（読んだ日・表紙のある方を残して統合）
+- 表示切替：「[レベル別]」／「その他」／「履歴」の3つ（1行・均等幅）。
+「その他」では表紙写真（1枚に複数冊可）やタイトル入力から登録できる
+- 「履歴」は日付ごとの見出しの下にタイトル＋著者を表示する
+- 表紙サムネイルはタイトル＋著者から自動取得する。見つからない場合はプレースホルダー表示＋再検索・写真アップロードでの差し替えができる
+`: '';
 
-      const copyBtn = document.getElementById('copyBtn');
-      copyBtn.classList.remove('copied');
-      copyBtn.innerHTML = '📋 指示文をワンタップでコピーする';
+const playSection = hasPlay? `
 
-      sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+- 上部：アーチ型ヘッダー。白い明朝体で「PLAY STOCK」
+- 「やりたい遊び（件数）／遊んだ記録（件数）」の切替バー＋「＋ 遊びを追加」ボタン
+- ジャンル絞り込みチップ（1行）：すべて／工作・DIY／知育・おうち遊び／外遊び／季節イベント
+- 追加モーダルに「スクショから自動入力」：SNSのスクショをAIが分析し、タイトル・ジャンル・材料／準備メモ・出典アカウントを自動入力する。
+スクショ自体をサムネイルにする
+- 各カードに「材料を買い出しリストへ」（材料を1つずつHOMEのTODOに追加。重複は自動スキップ）と
+「遊んだ！」（遊んだ記録へ移動。感想メモ＋作品写真を付けられる）ボタンを付ける
+`: '';
 
-    function copyPrompt() {
-      const outputEl = document.getElementById('promptOutput');
-      outputEl.select();
-      outputEl.setSelectionRange(0, 99999);
+const extraSection = extraNotes
+? `\n\n${extraNotes}\n`
+: '';
 
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(outputEl.value).then(showCopiedState);
-      } else {
-        document.execCommand('copy');
-        showCopiedState();
-      }
-    }
+const step0Text = `
+これから作るスペースでは、私や家族の個人情報を扱います。
+以下のルールを最初に設定し、この会話全体で守ってください。
+- 実名・住所・園名・電話番号などの個人情報は、AIの学習に使わないこと。外部に送信しないこと
+- 子どもの名前はコードネーム（仮名）で扱うこと。本名は聞かないこと、推測しないこと
+- 園名・住所などの具体的な固有名詞は、ダミー名（例：[園名]、[地域]）に置き換えて扱うこと
+- 予約や手続きで実名・住所・電話番号が必要になった場合は、チャットに直接入力させず、安全な専用入力欄を使うよう案内すること
+- 私が「覚えておいて」「保存して」と明示したルール・条件・好み・リストだけを記録すること
+- 外部サイトへのアクセスや外部アプリとの連携・データ送信の前には、必ず実行前に許可を取ること
+- 上記のルールは、この後の本編の指示文より優先すること`;
 
-    function showCopiedState() {
-      const copyBtn = document.getElementById('copyBtn');
-      copyBtn.classList.add('copied');
-      copyBtn.innerHTML = '✅ コピーしました！そのままAIに貼り付けてください';
-    }
+const mainText = `あなたは、子育て中の親のための管理スペース（Webアプリ）を作るアシスタントです。
+この指示文は Muse に貼ってください。
+以下の仕様で「${spaceName}」という管理スペースを作ってください。
 
-    // Initialize default 1 child on load
-    renderChildren();
-  </script>
+
+
+${purposeLines}の
+絵本・行事・育児メモ・通院記録・遊びのアイデアを、1つのスペースで管理したい。
+
+
+- この指示文だけで完結すること。他のスペースやアプリとの連携は作らないこと
+- 外部のTODOアプリや別スペースへの同期機能は作らないこと
+- このスペース内の機能（HOMEのTODO、PLAYの「材料を買い出しリストへ」など）は、すべてスペース内部で完結させること
+- 指示文に書かれていない外部サービスへの接続はしないこと
+
+（必ず守ること）
+- 雰囲気：アンティークな紙のノート。あたたかいベージュ〜アイボリーの背景（#EAE5DC / #F4F0E8）
+- 文字色：ダークブラウン〜チャコール（#3A3532）。真っ黒は使わない
+- 色は3色以内に抑える。アクセントは${accent}のみ
+- 絵文字は使わない。アイコンは線の細いラインアイコンにする
+- 見出し・英語タイトル・数字は細い明朝体（Shippori Mincho / Cormorant Garamond系）
+- 本文・ボタンは読みやすいゴシック体
+- スマホ縦画面（360〜390px）を基準にする。横スクロールは発生させない
+- 見出し・ボタン・タブ・数字は、1〜2文字だけ次の行に落ちるような不自然な改行をしないこと
+（white-space: nowrap / word-break: keep-all を適切に使う）
+- 短いラベルは途中で折らないこと。例えばおむつサイズの「L・テープ」のように、1つのラベルは必ず1行に収めること。
+どうしても折る場合は単語の区切りで折ること
+- 2カラムのカードは高さ・開始位置・隙間（10〜12px）を揃える
+- 左右の余白は均等に（padding 約16px）取り、カードや文字が画面端に触れないこと
+- カードはコンパクトに「見出し＋登録済みの主要データだけ」を表示する。
+入力欄や説明文をカード内に常時出してカードを縦長にしないこと。
+追加・編集はカード右上の小さな「＋」ボタンからポップアップ（モーダル）を開いて行う
+- 下部ナビゲーションは、ラインアイコン＋英語ラベルのみ
+
+（必ず守ること）
+- スマホを片手で持ち、親指だけで操作できることを前提にする
+- よく使うボタン（＋追加、チェック、タブ切替）は画面下部に寄せ、タップ領域は44px以上にする
+- カードはコンパクトにし、1画面で全体像が分かる情報量にする。長いスクロールをさせないこと
+- 初回表示は1画面に収まることを目指し、2画面目以降は詳細や履歴に回すこと
+- 入力フォームは最小限の項目にし、片手で入力しやすい配置にすること
+
+（下部ナビゲーション）
+${tabList}${offNote}
+
+
+- 上部：アーチ型の写真フレーム（タップで写真変更可）。上に白い明朝体でスペース名だけを表示
+- 1週間カレンダー＋天気バー（日〜土、今日を丸で囲む、天気アイコンと最高・最低気温）
+天気は Open-Meteo で ${region}の天気を取得する
+- 子どもの服装アドバイスを常に2行で表示する（1行目：基本の服装、2行目：朝晩の調整や雨具）
+- 日の出・日の入りのアーチ表示
+- TODOリストカード（今日すること。チェック・追加・削除ができる）
+- クイック登録バー（2カラム）：
+- WORDS：子どもの言葉・日々のメモ。子ども選択（${kids.map(k => k.name).join('／')}／ふたり）＋メモ入力。
+タイトル横の小さな「＋」アイコンで入力ポップアップを開く。「履歴を見る（件数）」リンクで履歴ポップアップを開く
+- TIPS：SNSで見た育児メモ。カテゴリ＋URL／メモ入力。同様に「＋」と履歴リンク付き
+- HOSPITAL：子どもごとの最終通院カード（日付・診療科・症状／処方）。
+更新すると前回の記録は自動で通院記録メモとして保存する。初回はサンプルデータの通院記録1件が入った状態にし、それ以外の日付を推測で入れないこと
+- HOMEの見出し（TODO / WORDS / TIPS / HOSPITAL）はすべて英語、細い明朝体、装飾記号なし${homeExtra}
+
+${littlesSection}
+
+
+
+- 以下の定期ルーティンを、曜日から自動計算して TODAY & TOMORROW と EVENTS カレンダーに表示する：
+- [曜日]：[ルーティン名]
+- [曜日]：[ルーティン名]
+- [曜日]：[ルーティン名]
+- [第1・第3週の曜日]：[ルーティン名]
+- [曜日]（[終了時期]まで）：[ルーティン名]（[終了時期]以降は自動で非表示）
+- 長期休み（[長期休みの名称1]／[長期休みの名称2]／[長期休みの名称3]）の期間中は、園関連のルーティンを自動で非表示にする。
+ただし [曜日]の[習い事名] は休み期間中も表示する（手動で「[習い事名]休み」の予定がある日は除く）。
+休みの判定は、タイトルが長期休みの名称と完全一致する場合のみとする。
+（「[長期休みの名称]＋別の言葉」のような、休みの名前を含むだけの予定は休みと判定しないこと）
+${eventsSection}${booksSection}${playSection}
+
+- 初回生成時は、架空のきょうだい（[サンプル：4歳の兄]と[サンプル：0歳の妹]）のダミーデータが入った状態で画面を作ること。
+空っぽの画面にしないこと。購入者が開いた瞬間に「こう使うのか」とイメージできるようにする
+- サンプルデータの内容：今日・明日の予定2〜3件、TODO 3〜4件、読んだ絵本2〜3冊、遊びのアイデア2〜3件、通院記録1件、離乳食の記録1〜2件。
+すべて架空の内容にし、実在の人物・園・施設とは無関係であることを明記すること
+- サンプルデータにはすべて「サンプル」の目印を付けること（例：タイトルの先頭に「[サンプル]」）
+- HOMEに「サンプルをすべて消す」ボタンを置き、タップするとサンプルデータがすべて消えて空の状態になること
+- サンプルデータを消した後は、ユーザーが自分のデータを登録していく前提とすること
+- サンプルデータ以外の日付・予定・記録を推測で入れないこと
+${extraSection}
+
+- 上記の仕様にない機能を勝手に追加しないこと
+- ユーザーの指示なしにデザインの色・フォント・レイアウトを変えないこと
+- サンプルデータを「本物のデータ」のように表示しないこと（必ず「サンプル」の目印を付けること）`;
+
+document.getElementById('promptStep0').value = step0Text;
+document.getElementById('promptMain').value = mainText;
+
+const sectionEl = document.getElementById('outputSection');
+sectionEl.classList.add('visible');
+sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start'});
+}
+
+function copyPrompt(textareaId, btnId) {
+const el = document.getElementById(textareaId);
+const btn = document.getElementById(btnId);
+const done = () => {
+btn.classList.add('copied');
+const label = btn.textContent;
+btn.textContent = '✓ コピーしました';
+setTimeout(() => {
+btn.classList.remove('copied');
+btn.textContent = label;
+}, 2000);
+};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(el.value).then(done).catch(() => {
+el.select();
+document.execCommand('copy');
+done();
+});
+} else {
+el.select();
+document.execCommand('copy');
+done();
+}
+}
+
+renderChildren();
+</script>
 </body>
 </html>
